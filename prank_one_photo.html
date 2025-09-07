@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hadiah Menarik</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ffecd2,#fcb69f);
+      font-family:Segoe UI,Roboto,Arial,sans-serif;
+      overflow:hidden;
+    }
+    .container{
+      text-align:center;
+      animation:fadeIn 1s ease forwards;
+    }
+    h1{
+      font-size:2em;
+      color:#222;
+      margin-bottom:20px;
+      animation:pulse 1.5s infinite;
+    }
+    .btn{
+      background:red;
+      color:white;
+      font-size:1.5em;
+      font-weight:bold;
+      border:none;
+      border-radius:12px;
+      padding:20px 40px;
+      cursor:pointer;
+      box-shadow:0 6px #a00;
+      transition:all 0.1s ease-in-out;
+    }
+    .btn:active{
+      box-shadow:0 2px #a00;
+      transform:translateY(4px) scale(0.98);
+    }
+    #prank{
+      display:none;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      height:100%;
+      width:100%;
+      background:#000;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:10;
+      animation:fadeIn 0.6s ease forwards;
+    }
+    #prank img{
+      max-width:90%;
+      max-height:70%;
+      border-radius:12px;
+      box-shadow:0 10px 30px rgba(255,255,255,0.4);
+      animation:shake 0.5s ease-in-out infinite alternate;
+    }
+    #gotcha{
+      font-size:4em;
+      color:#ff0000;
+      font-weight:bold;
+      margin-top:20px;
+      text-shadow:2px 2px 10px #fff;
+      animation:flash 0.3s infinite alternate;
+    }
+    .flashScreen{
+      position:fixed;
+      inset:0;
+      background:#fff;
+      opacity:0;
+      pointer-events:none;
+      z-index:20;
+      animation:screenFlash 0.2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1);}
+      50%{transform:scale(1.08);}
+    }
+    @keyframes shake{
+      0%{transform:translateX(-3px) rotate(-1deg);}
+      100%{transform:translateX(3px) rotate(1deg);}
+    }
+    @keyframes flash{
+      0%{opacity:1;}
+      100%{opacity:0.2;}
+    }
+    @keyframes screenFlash{
+      0%{opacity:1;}
+      100%{opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="main">
+    <h1>Klik disini ada hadiah menarik!</h1>
+    <button class="btn" id="redBtn">KLIK DISINI</button>
+  </div>
+
+  <div id="prank">
+    <img src="download (7).jpg" alt="Prank Cat">
+    <div id="gotcha">GOTCHA!</div>
+  </div>
+
+  <div id="flash" class="flashScreen"></div>
+
+  <audio id="sound" src="https://www.myinstants.com/media/sounds/cat-laugh-meme-1.mp3"></audio>
+
+  <script>
+    const btn=document.getElementById('redBtn');
+    const prank=document.getElementById('prank');
+    const main=document.getElementById('main');
+    const sound=document.getElementById('sound');
+    const flash=document.getElementById('flash');
+
+    btn.addEventListener('click',()=>{
+      flash.style.display='block';
+      flash.style.animation='screenFlash 0.2s ease';
+      setTimeout(()=>{
+        flash.style.display='none';
+        main.style.display='none';
+        prank.style.display='flex';
+        sound.play();
+      },200);
+    });
+  </script>
+</body>
+</html>
